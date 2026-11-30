@@ -18,6 +18,7 @@ type PublishedMenuItem struct {
 	IsCustom      bool                `json:"isCustom"`
 	Url           *string             `json:"url"`
 	UrlEnabled    bool                `json:"urlEnabled"`
+	Visible       bool                `json:"visible"`
 	NewTabEnabled bool                `json:"newTabEnabled"`
 	Routes        map[string][]string `json:"routes"`
 	Items         []PublishedMenuItem `json:"items"`
@@ -42,6 +43,7 @@ func (pmi *PublishedMenuItem) SetMenuItem(menuItem *models.MenuItem, position ui
 		pmi.Name = page.Name
 		pmi.URLName = utils.URLEncode(page.Name)
 		pmi.UrlEnabled = page.UrlEnabled
+		pmi.Visible = page.Visible
 		pmi.NewTabEnabled = page.NewTabEnabled
 		pmi.Hashtag = utils.PtrFromNullString(page.Hashtag)
 		pmi.Url = utils.PtrFromNullString(page.Url)

@@ -292,6 +292,7 @@ func UpdatePageWithTx(tx *gorm.DB, page *models.Page, request *requests.UpdatePa
 	page.Name = request.Name
 	page.NewTabEnabled = request.NewTabEnabled
 	page.UrlEnabled = request.UrlEnabled
+	page.Visible = request.Visible == nil || *request.Visible
 	page.Plugin = utils.NewNullString(request.Plugin)
 	page.MetaTitle = utils.NewNullString(request.MetaTitle)
 	page.MetaDescription = utils.NewNullString(request.MetaDescription)

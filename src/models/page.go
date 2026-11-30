@@ -15,6 +15,7 @@ type Page struct {
 	MetaTitle       sql.NullString
 	MetaDescription sql.NullString
 	Hashtag         sql.NullString
+	Visible         bool `gorm:"not null;default:true"`
 	NewTabEnabled   bool `gorm:"not null;default:false"`
 	UrlEnabled      bool `gorm:"not null;default:false"`
 	Url             sql.NullString

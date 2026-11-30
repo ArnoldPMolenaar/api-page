@@ -13,6 +13,7 @@ type UpdatePage struct {
 	MetaTitle       *string        `json:"metaTitle"`
 	MetaDescription *string        `json:"metaDescription"`
 	Hashtag         *string        `json:"hashtag"`
+	Visible         *bool          `json:"visible"`
 	NewTabEnabled   bool           `json:"newTabEnabled"`
 	UrlEnabled      bool           `json:"urlEnabled"`
 	Url             *string        `json:"url"`
@@ -35,6 +36,7 @@ func (u *UpdatePage) SetPage(page *models.Page) {
 	u.MetaTitle = utils.PtrFromNullString(page.MetaTitle)
 	u.MetaDescription = utils.PtrFromNullString(page.MetaDescription)
 	u.Hashtag = utils.PtrFromNullString(page.Hashtag)
+	u.Visible = &page.Visible
 	u.NewTabEnabled = page.NewTabEnabled
 	u.UrlEnabled = page.UrlEnabled
 	u.Url = utils.PtrFromNullString(page.Url)
