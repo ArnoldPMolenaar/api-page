@@ -8,11 +8,12 @@ import (
 
 type FooterRow struct {
 	gorm.Model
-	VersionID       uint   `gorm:"not null"`
-	Locale          string `gorm:"not null;size:32"`
-	Position        uint   `gorm:"not null"`
-	NoGutters       bool   `gorm:"not null;default:false"`
-	Dense           bool   `gorm:"not null;default:false"`
+	VersionID uint           `gorm:"not null"`
+	Locale    string         `gorm:"not null;size:32"`
+	Position  uint           `gorm:"not null"`
+	NoGutters bool           `gorm:"not null;default:false"`
+	Density   sql.NullString `gorm:"size:32"`
+	RowGaps
 	Hashtag         sql.NullString
 	Align           sql.NullString `gorm:"size:32"`
 	AlignXxl        sql.NullString `gorm:"size:32"`

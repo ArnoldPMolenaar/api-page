@@ -1,6 +1,7 @@
 package responses
 
 import (
+	"api-page/main/src/dto"
 	"api-page/main/src/models"
 	"time"
 
@@ -8,11 +9,12 @@ import (
 )
 
 type PagePartialRow struct {
-	ID              uint                   `json:"id"`
-	PartialID       uint                   `json:"partialId"`
-	Position        uint                   `json:"position"`
-	NoGutters       bool                   `json:"noGutters"`
-	Dense           bool                   `json:"dense"`
+	ID        uint    `json:"id"`
+	PartialID uint    `json:"partialId"`
+	Position  uint    `json:"position"`
+	NoGutters bool    `json:"noGutters"`
+	Density   *string `json:"density"`
+	dto.RowGaps
 	Hashtag         *string                `json:"hashtag"`
 	Align           *string                `json:"align"`
 	AlignXxl        *string                `json:"alignXxl"`
@@ -43,7 +45,8 @@ func (ppr *PagePartialRow) SetPagePartialRow(row *models.PagePartialRow) {
 	ppr.PartialID = row.PagePartialID
 	ppr.Position = row.Position
 	ppr.NoGutters = row.NoGutters
-	ppr.Dense = row.Dense
+	ppr.Density = utils.PtrFromNullString(row.Density)
+	ppr.SetRowGaps(row.RowGaps)
 	ppr.CreatedAt = row.CreatedAt
 	ppr.UpdatedAt = row.UpdatedAt
 	ppr.Hashtag = utils.PtrFromNullString(row.Hashtag)

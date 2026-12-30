@@ -1,6 +1,7 @@
 package requests
 
 import (
+	"api-page/main/src/dto"
 	"api-page/main/src/models"
 	"time"
 
@@ -11,9 +12,10 @@ type UpdatePagePartialRow struct {
 	ID        *uint `json:"id"`
 	PartialID uint  `json:"partialId" validate:"required"`
 	// Use a pointer to uint for Position to allow zero value and required validation.
-	Position        *uint                        `json:"position" validate:"required"`
-	NoGutters       bool                         `json:"noGutters"`
-	Dense           bool                         `json:"dense"`
+	Position  *uint   `json:"position" validate:"required"`
+	NoGutters bool    `json:"noGutters"`
+	Density   *string `json:"density" validate:"omitempty,max=32"`
+	dto.RowGaps
 	Hashtag         *string                      `json:"hashtag"`
 	Align           *string                      `json:"align"`
 	AlignXxl        *string                      `json:"alignXxl"`
@@ -48,7 +50,8 @@ func (u *UpdatePagePartialRow) SetPagePartialRow(row *models.PagePartialRow, par
 	u.PartialID = partialID
 	u.Position = &row.Position
 	u.NoGutters = row.NoGutters
-	u.Dense = row.Dense
+	u.Density = utils.PtrFromNullString(row.Density)
+	u.SetRowGaps(row.RowGaps)
 	u.Hashtag = utils.PtrFromNullString(row.Hashtag)
 	u.Align = utils.PtrFromNullString(row.Align)
 	u.AlignXxl = utils.PtrFromNullString(row.AlignXxl)

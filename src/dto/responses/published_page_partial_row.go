@@ -1,16 +1,18 @@
 package responses
 
 import (
+	"api-page/main/src/dto"
 	"api-page/main/src/models"
 
 	"github.com/ArnoldPMolenaar/api-utils/utils"
 )
 
 type PublishedPagePartialRow struct {
-	ID              uint                            `json:"id"`
-	Position        uint                            `json:"position"`
-	NoGutters       bool                            `json:"noGutters"`
-	Dense           bool                            `json:"dense"`
+	ID        uint    `json:"id"`
+	Position  uint    `json:"position"`
+	NoGutters bool    `json:"noGutters"`
+	Density   *string `json:"density"`
+	dto.RowGaps
 	Hashtag         *string                         `json:"hashtag"`
 	Align           *string                         `json:"align"`
 	AlignXxl        *string                         `json:"alignXxl"`
@@ -38,7 +40,8 @@ func (pppr *PublishedPagePartialRow) SetPagePartialRow(row *models.PagePartialRo
 	pppr.ID = row.ID
 	pppr.Position = row.Position
 	pppr.NoGutters = row.NoGutters
-	pppr.Dense = row.Dense
+	pppr.Density = utils.PtrFromNullString(row.Density)
+	pppr.SetRowGaps(row.RowGaps)
 	pppr.Hashtag = utils.PtrFromNullString(row.Hashtag)
 	pppr.Align = utils.PtrFromNullString(row.Align)
 	pppr.AlignXxl = utils.PtrFromNullString(row.AlignXxl)

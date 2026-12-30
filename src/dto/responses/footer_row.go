@@ -1,6 +1,7 @@
 package responses
 
 import (
+	"api-page/main/src/dto"
 	"api-page/main/src/models"
 	"time"
 
@@ -8,12 +9,13 @@ import (
 )
 
 type FooterRow struct {
-	ID              uint              `json:"id"`
-	VersionID       uint              `json:"versionId"`
-	Locale          string            `json:"locale"`
-	Position        uint              `json:"position"`
-	NoGutters       bool              `json:"noGutters"`
-	Dense           bool              `json:"dense"`
+	ID        uint    `json:"id"`
+	VersionID uint    `json:"versionId"`
+	Locale    string  `json:"locale"`
+	Position  uint    `json:"position"`
+	NoGutters bool    `json:"noGutters"`
+	Density   *string `json:"density"`
+	dto.RowGaps
 	Hashtag         *string           `json:"hashtag"`
 	Align           *string           `json:"align"`
 	AlignXxl        *string           `json:"alignXxl"`
@@ -45,7 +47,8 @@ func (fr *FooterRow) SetFooterRow(row *models.FooterRow) {
 	fr.Locale = row.Locale
 	fr.Position = row.Position
 	fr.NoGutters = row.NoGutters
-	fr.Dense = row.Dense
+	fr.Density = utils.PtrFromNullString(row.Density)
+	fr.SetRowGaps(row.RowGaps)
 	fr.CreatedAt = row.CreatedAt
 	fr.UpdatedAt = row.UpdatedAt
 	fr.Hashtag = utils.PtrFromNullString(row.Hashtag)

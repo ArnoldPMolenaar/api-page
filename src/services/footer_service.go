@@ -114,7 +114,8 @@ func syncFooterRows(tx *gorm.DB, versionID uint, locale string, parentColumnID *
 		row.Locale = locale
 		row.Position = utils.UintOrZero(dtoRow.Position)
 		row.NoGutters = dtoRow.NoGutters
-		row.Dense = dtoRow.Dense
+		row.Density = utils.NewNullString(dtoRow.Density)
+		row.RowGaps = dtoRow.RowGaps.ToModel()
 		row.Hashtag = utils.NewNullString(dtoRow.Hashtag)
 		row.Align = utils.NewNullString(dtoRow.Align)
 		row.AlignXxl = utils.NewNullString(dtoRow.AlignXxl)

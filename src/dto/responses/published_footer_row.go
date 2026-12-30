@@ -1,16 +1,18 @@
 package responses
 
 import (
+	"api-page/main/src/dto"
 	"api-page/main/src/models"
 
 	"github.com/ArnoldPMolenaar/api-utils/utils"
 )
 
 type PublishedFooterRow struct {
-	ID              uint                       `json:"id"`
-	Position        uint                       `json:"position"`
-	NoGutters       bool                       `json:"noGutters"`
-	Dense           bool                       `json:"dense"`
+	ID        uint    `json:"id"`
+	Position  uint    `json:"position"`
+	NoGutters bool    `json:"noGutters"`
+	Density   *string `json:"density"`
+	dto.RowGaps
 	Hashtag         *string                    `json:"hashtag"`
 	Align           *string                    `json:"align"`
 	AlignXxl        *string                    `json:"alignXxl"`
@@ -38,7 +40,8 @@ func (pfr *PublishedFooterRow) SetFooterRow(row *models.FooterRow) {
 	pfr.ID = row.ID
 	pfr.Position = row.Position
 	pfr.NoGutters = row.NoGutters
-	pfr.Dense = row.Dense
+	pfr.Density = utils.PtrFromNullString(row.Density)
+	pfr.SetRowGaps(row.RowGaps)
 	pfr.Hashtag = utils.PtrFromNullString(row.Hashtag)
 	pfr.Align = utils.PtrFromNullString(row.Align)
 	pfr.AlignXxl = utils.PtrFromNullString(row.AlignXxl)
